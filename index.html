@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rádio Palavra Inspirando Vida - WEB</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+:root{--azul-escuro:#0f172a;--azul:#1e40af;--dourado:#f59e0b;--cinza:#f1f5f9;--texto:#1e293b}
+body{background:var(--cinza);color:var(--texto);line-height:1.7}
+header{background:linear-gradient(135deg,var(--azul-escuro),var(--azul));color:white;padding:15px 0;box-shadow:0 4px 12px #0003;position:relative;z-index:10}
+.container{width:90%;max-width:1200px;margin:auto}
+.header-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:24px;font-weight:bold}
+nav ul{display:flex;list-style:none;gap:8px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;padding:8px 12px;border-radius:6px}
+nav a:hover{background:#ffffff25;color:var(--dourado)}
+.menu-toggle{display:none;background:none;border:0;color:white;font-size:28px}
+section{padding:35px 0}
+.section-title{text-align:center;font-size:28px;color:var(--azul-escuro);margin-bottom:25px}
+.radio-player{background:linear-gradient(135deg,#1e293b,#0f172a);color:white;padding:25px;border-radius:12px;margin:20px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.radio-info h3{color:var(--dourado);font-size:22px}
+.player-controls{display:flex;align-items:center;gap:15px}
+.play-btn{width:60px;height:60px;border-radius:50%;background:var(--dourado);border:0;font-size:24px;cursor:pointer}
+.volume input{width:100px}
+.tv-card{background:white;border:1px solid #cbd5e1;border-radius:18px;padding:18px;margin:20px 0;box-shadow:0 8px 24px #0f172a20}
+.tv-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.tv-live{color:#dc2626;font-size:12px;font-weight:bold}
+.tv-live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#dc2626;margin-right:5px}
+.tv-screen{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.tv-screen iframe{width:100%;height:100%;border:0;background:#000}
+.tv-status{font-size:13px;color:#475569;margin-top:10px}
+.posts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px #0002}
+.card img,.card video,.card iframe{width:100%;max-height:300px;display:block}
+.card img,.card video{object-fit:cover}
+.card iframe{aspect-ratio:16/9;border:0;background:#000}
+.card-content{padding:18px}
+.card-content h3{color:var(--azul-escuro);margin-bottom:8px}
+.tag{display:inline-block;background:#dbeafe;color:var(--azul);padding:4px 10px;border-radius:20px;font-size:12px;margin:12px 15px 0}
+.card audio{width:100%;margin-top:12px}
+.admin-panel,.login-panel,.schedule{background:white;padding:25px;border-radius:12px;box-shadow:0 4px 15px #0002}
+.login-panel{max-width:450px;margin:auto}
+.login-panel h3{text-align:center;margin-bottom:20px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-weight:600;margin-bottom:6px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px}
+.form-group textarea{min-height:110px;resize:vertical}
+.btn{background:var(--azul);color:white;padding:11px 20px;border:0;border-radius:8px;cursor:pointer;font-weight:bold;margin:4px}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-dourado{background:var(--dourado);color:#111}
+.btn-sair,.btn-excluir{background:#dc2626;color:white}
+.btn-editar{background:#15803d;color:white}
+.admin-hidden{display:none!important}
+.admin-post{border:1px solid #cbd5e1;padding:15px;margin-top:12px;border-radius:8px}
+.schedule-item{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #e2e8f0}
+footer{background:var(--azul-escuro);color:white;text-align:center;padding:30px;margin-top:40px}
+#mensagemLogin,#mensagemPost{margin-top:12px}
+.mensagem-erro{color:#b91c1c}
+.mensagem-ok{color:#15803d}
+.card-media{padding:0 18px 18px}
+.card-media audio{width:100%}
+.link-midia{display:inline-block;margin-top:12px;overflow-wrap:anywhere}
+@media(max-width:768px){
+.menu-toggle{display:block}
+nav{display:none;width:100%}
+nav.active{display:block}
+nav ul{flex-direction:column;padding-top:12px}
+nav a{display:block}
+.radio-player{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="container header-content">
+<div class="logo">🎙️ RÁDIO GOSPEL</div>
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+<nav id="mainNav">
+<ul>
+<li><a href="#inicio">Início</a></li>
+<li><a href="#tv">TV Gospel</a></li>
+<li><a href="#radio">Rádio</a></li>
+<li><a href="#versiculo">Versículo</a></li>
+<li><a href="#oracao">Oração</a></li>
+<li><a href="#testemunhos">Testemunhos</a></li>
+<li><a href="#estudo">Estudos</a></li>
+<li><a href="#videos">Vídeos</a></li>
+<li><a href="#podcast">Podcast</a></li>
+<li><a href="#fotos">Fotos</a></li>
+<li><a href="#eventos">Eventos</a></li>
+<li><a href="#noticias">Notícias</a></li>
+<li><a href="#programacao">Programação</a></li>
+<li><a href="#admin">Administrar</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<div class="container">
+
+<section id="inicio">
+<h2 class="section-title">Bem-vindo</h2>
+<p style="text-align:center;font-size:18px">A paz do Senhor! Aqui você ouve a melhor programação gospel 24h. Deus abençoe sua vida! 🙏</p>
+</section>
+
+<section class="tv-card" id="tv">
+<div class="tv-heading">
+<h2>📺 TV Gospel ao Vivo</h2>
+<span class="tv-live"><span class="tv-live-dot"></span> AO VIVO</span>
+</div>
+<div class="tv-screen">
+<iframe
+src="https://desktop-3gfhnv1.tailaf8d90.ts.net/gospel/"
+title="TV Gospel ao Vivo"
+allow="autoplay; fullscreen; picture-in-picture"
+allowfullscreen>
+</iframe>
+</div>
+<p class="tv-status">📺 Transmissão da TV Gospel pelo servidor MediaMTX.</p>
+</section>
+
+<section id="radio">
+<h2 class="section-title">Rádio Ao Vivo</h2>
+<div class="radio-player">
+<div class="radio-info">
+<h3>🔴 NO AR AGORA</h3>
+<p>Louvor e Adoração</p>
+<p>Ouvintes: <span>1.250</span></p>
+</div>
+<div class="player-controls">
+<button class="play-btn" id="playBtn">▶️</button>
+<div class="volume">
+<span>🔊</span>
+<input type="range" id="volume" min="0" max="100" value="80">
+</div>
+</div>
+</div>
+<audio id="radioAudio" preload="none" playsinline></audio>
+</section>
+
+<section id="versiculo"><h2 class="section-title">Versículo do Dia</h2><div class="posts-grid" id="listaVersiculo"></div></section>
+<section id="oracao"><h2 class="section-title">Oração</h2><div class="posts-grid" id="listaOracao"></div></section>
+<section id="testemunhos"><h2 class="section-title">Testemunhos</h2><div class="posts-grid" id="listaTestemunhos"></div></section>
+<section id="estudo"><h2 class="section-title">Estudo Bíblico</h2><div class="posts-grid" id="listaEstudo"></div></section>
+<section id="videos"><h2 class="section-title">Vídeos</h2><div class="posts-grid" id="listaVideos"></div></section>
+<section id="podcast"><h2 class="section-title">Podcast</h2><div class="posts-grid" id="listaPodcast"></div></section>
+<section id="fotos"><h2 class="section-title">Fotos</h2><div class="posts-grid" id="listaFotos"></div></section>
+<section id="eventos"><h2 class="section-title">Eventos</h2><div class="posts-grid" id="listaEventos"></div></section>
+<section id="noticias"><h2 class="section-title">Notícias Gospel</h2><div class="posts-grid" id="listaNoticias"></div></section>
+
+<section id="programacao">
+<h2 class="section-title">Grade de Programação</h2>
+<div class="schedule">
+<div class="schedule-item"><strong>06h - 09h</strong> Café com Deus</div>
+<div class="schedule-item"><strong>09h - 12h</strong> Louvores</div>
+<div class="schedule-item"><strong>12h - 14h</strong> Mensagem do Dia</div>
+<div class="schedule-item"><strong>14h - 18h</strong> Tarde Abençoada</div>
+<div class="schedule-item"><strong>18h - 22h</strong> Noite de Oração</div>
+<div class="schedule-item"><strong>22h - 06h</strong> Adoração Noturna</div>
+</div>
+</section>
+
+<section id="admin">
+<h2 class="section-title">Área Administrativa</h2>
+
+<div class="login-panel" id="loginPanel">
+<h3>🔐 Acesso do Administrador</h3>
+<form id="loginForm">
+<div class="form-group">
+<label for="adminUsuario">Usuário</label>
+<input id="adminUsuario" autocomplete="username" required>
+</div>
+<div class="form-group">
+<label for="adminSenha">Senha</label>
+<input type="password" id="adminSenha" autocomplete="current-password" required>
+</div>
+<button type="submit" class="btn btn-dourado" id="botaoLogin">🔓 ENTRAR NO PAINEL</button>
+</form>
+<p id="mensagemLogin" role="status"></p>
+</div>
+
+<div class="admin-panel admin-hidden" id="painelPublicacao">
+<h3 id="tituloFormulario">📝 Criar Nova Postagem</h3>
+
+<form id="postForm">
+<div class="form-group">
+<label for="tipoPost">Tipo de Postagem</label>
+<select id="tipoPost" required>
+<option value="versiculo">📖 Versículo do Dia</option>
+<option value="oracao">🙏 Oração</option>
+<option value="testemunho">✨ Testemunho</option>
+<option value="estudo">📚 Estudo Bíblico</option>
+<option value="video">🎥 Vídeo</option>
+<option value="podcast">🎙️ Podcast</option>
+<option value="foto">🖼️ Foto / Imagem</option>
+<option value="evento">📅 Evento</option>
+<option value="noticia">📰 Notícia Gospel</option>
+</select>
+</div>
+<div class="form-group">
+<label for="tituloPost">Título</label>
+<input id="tituloPost" required maxlength="255">
+</div>
+<div class="form-group">
+<label for="textoPost">Texto / Descrição</label>
+<textarea id="textoPost"></textarea>
+</div>
+<div class="form-group">
+<label for="linkMedia">Link do Vídeo / Podcast</label>
+<input type="url" id="linkMedia" placeholder="Link YouTube, Vimeo, Spotify ou arquivo MP3/MP4">
+</div>
+<div class="form-group">
+<label for="linkImagem">URL da Imagem / Foto</label>
+<input type="url" id="linkImagem" placeholder="https://...">
+</div>
+<button type="submit" class="btn btn-dourado" id="botaoPublicar">✅ PUBLICAR</button>
+<button type="button" class="btn admin-hidden" id="cancelarEdicao">Cancelar edição</button>
+</form>
+
+<p id="mensagemPost" role="status"></p>
+<hr style="margin:22px 0">
+<h3>📋 Gerenciar publicações</h3>
+<div id="gerenciarPosts"></div>
+<button class="btn btn-sair" id="botaoSair" type="button">🔒 SAIR DO PAINEL</button>
+</div>
+</section>
+
+<section id="contato">
+<h2 class="section-title">Contato</h2>
+<div style="text-align:center">
+<p>📞 (XX) XXXXX-XXXX</p>
+<p>📧 contato@suaradio.com</p>
+<p>📱 WhatsApp: (XX) XXXXX-XXXX</p>
+</div>
+</section>
+
+</div>
+
+<footer>
+<p>🎙️ Rádio Gospel — Levando a Palavra todos os dias!</p>
+<p>© 2026 Todos os direitos reservados</p>
+</footer>
+
+<script>
+"use strict";
+
+const API = "api.php?acao=";
+const audio = document.getElementById("radioAudio");
+const playBtn = document.getElementById("playBtn");
+const volume = document.getElementById("volume");
+
+audio.src = "https://desktop-3gfhnv1.tailaf8d90.ts.net/stream";
+audio.volume = 0.8;
+
+playBtn.addEventListener("click", async () => {
+    if (audio.paused) {
+        playBtn.disabled = true;
+        playBtn.textContent = "⏳";
+        try {
+            await audio.play();
+        } catch (e) {
+            alert("Não foi possível iniciar a rádio. Verifique se o servidor está online.");
+            console.error(e);
+        } finally {
+            playBtn.disabled = false;
+        }
+    } else {
+        audio.pause();
+    }
+});
+
+audio.addEventListener("playing", () => playBtn.textContent = "⏸️");
+audio.addEventListener("pause", () => playBtn.textContent = "▶️");
+audio.addEventListener("error", () => {
+    playBtn.textContent = "▶️";
+    console.error("Erro no áudio:", audio.error);
+});
+volume.addEventListener("input", () => {
+    audio.volume = Number(volume.value) / 100;
+});
+
+const destinos = {
+    versiculo: "listaVersiculo",
+    oracao: "listaOracao",
+    testemunho: "listaTestemunhos",
+    estudo: "listaEstudo",
+    video: "listaVideos",
+    podcast: "listaPodcast",
+    foto: "listaFotos",
+    evento: "listaEventos",
+    noticia: "listaNoticias"
+};
+
+const nomes = {
+    versiculo: "Versículo",
+    oracao: "Oração",
+    testemunho: "Testemunho",
+    estudo: "Estudo Bíblico",
+    video: "Vídeo",
+    podcast: "Podcast",
+    foto: "Foto",
+    evento: "Evento",
+    noticia: "Notícia"
+};
+
+const loginForm = document.getElementById("loginForm");
+const loginPanel = document.getElementById("loginPanel");
+const painel = document.getElementById("painelPublicacao");
+const mensagemLogin = document.getElementById("mensagemLogin");
+const mensagemPost = document.getElementById("mensagemPost");
+const postForm = document.getElementById("postForm");
+const gerenciar = document.getElementById("gerenciarPosts");
+
+let administradorLogado = false;
+let posts = [];
+let indiceEdicao = null;
+
+function mostrarMensagem(elemento, mensagem, sucesso = false) {
+    elemento.textContent = mensagem;
+    elemento.className = sucesso ? "mensagem-ok" : "mensagem-erro";
+}
+
+async function requisicao(url, opcoes = {}) {
+    const resposta = await fetch(url, {
+        credentials: "same-origin",
+        ...opcoes,
+        headers: {
+            ...(opcoes.headers || {})
+        }
+    });
+
+    let dados;
+    try {
+        dados = await resposta.json();
+    } catch {
+        throw new Error("O servidor não retornou JSON. Verifique o deploy das Functions.");
+    }
+
+    if (!resposta.ok) {
+        throw new Error(dados.erro || "Erro HTTP " + resposta.status);
+    }
+
+    return dados;
+}
+
+async function carregarPosts() {
+    Object.values(destinos).forEach(id => {
+        document.getElementById(id).replaceChildren();
+    });
+
+    try {
+        const dados = await requisicao(API + "publicacoes");
+        posts = Array.isArray(dados.publicacoes) ? dados.publicacoes : [];
+
+        posts.forEach(post => {
+            const destino = destinos[post.tipo];
+            if (!destino) return;
+
+            const card = document.createElement("article");
+            card.className = "card";
+
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = nomes[post.tipo] || post.tipo;
+            card.appendChild(tag);
+
+            const imagem = urlSegura(post.url_imagem);
+            if (imagem) {
+                const img = document.createElement("img");
+                img.src = imagem;
+                img.alt = post.titulo || "Imagem da publicação";
+                img.loading = "lazy";
+                img.onerror = () => img.remove();
+                card.appendChild(img);
+            }
+
+            const conteudo = document.createElement("div");
+            conteudo.className = "card-content";
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = post.titulo || "";
+            conteudo.appendChild(titulo);
+
+            const texto = document.createElement("p");
+            texto.textContent = post.texto || "";
+            conteudo.appendChild(texto);
+
+            card.appendChild(conteudo);
+
+            const media = urlSegura(post.url_midia);
+            if (media && ["video", "podcast"].includes(post.tipo)) {
+                const areaMedia = document.createElement("div");
+                areaMedia.className = "card-media";
+                montarPlayer(areaMedia, media, post.tipo);
+                card.appendChild(areaMedia);
+            }
+
+            document.getElementById(destino).appendChild(card);
+        });
+
+        if (administradorLogado) atualizarGerenciador();
+    } catch (e) {
+        console.error(e);
+        Object.values(destinos).forEach(id => {
+            const aviso = document.createElement("p");
+            aviso.textContent = "Não foi possível carregar as publicações. " + e.message;
+            aviso.className = "mensagem-erro";
+            document.getElementById(id).appendChild(aviso);
+        });
+    }
+}
+
+function urlSegura(valor) {
+    if (!valor) return "";
+    try {
+        const u = new URL(valor);
+        return ["http:", "https:"].includes(u.protocol) ? u.href : "";
+    } catch {
+        return "";
+    }
+}
+
+function identificarMidia(url, tipo) {
+    let u;
+    try { u = new URL(url); } catch { return { tipo: "link", url }; }
+
+    const host = u.hostname.replace(/^www\./, "").toLowerCase();
+
+    if (host === "youtu.be" || host.endsWith("youtube.com")) {
+        let id = "";
+        if (host === "youtu.be") id = u.pathname.split("/").filter(Boolean)[0] || "";
+        else if (u.pathname === "/watch") id = u.searchParams.get("v") || "";
+        else {
+            const partes = u.pathname.split("/").filter(Boolean);
+            if (["embed", "shorts", "live"].includes(partes[0])) id = partes[1] || "";
+        }
+
+        if (/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+            return { tipo: "iframe", url: "https://www.youtube-nocookie.com/embed/" + id };
+        }
+    }
+
+    if (host === "vimeo.com" || host.endsWith(".vimeo.com")) {
+        const id = u.pathname.split("/").filter(Boolean).find(p => /^\d+$/.test(p));
+        if (id) return { tipo: "iframe", url: "https://player.vimeo.com/video/" + id };
+    }
+
+    if (host === "open.spotify.com") {
+        const partes = u.pathname.split("/").filter(Boolean);
+        if (partes.length >= 2 && ["track", "episode", "playlist", "album", "show"].includes(partes[0])) {
+            return {
+                tipo: "iframe",
+                url: "https://open.spotify.com/embed/" + partes[0] + "/" + partes[1]
+            };
+        }
+    }
+
+    const caminho = u.pathname.toLowerCase();
+
+    if (tipo === "video" && /\.(mp4|webm|ogv|ogg)(\?.*)?$/.test(caminho)) {
+        return { tipo: "video", url };
+    }
+
+    if (tipo === "podcast" && /\.(mp3|m4a|aac|ogg|wav)(\?.*)?$/.test(caminho)) {
+        return { tipo: "audio", url };
+    }
+
+    return { tipo: "link", url };
+}
+
+function montarPlayer(area, url, tipo) {
+    const midia = identificarMidia(url, tipo);
+
+    if (midia.tipo === "iframe") {
+        const iframe = document.createElement("iframe");
+        iframe.src = midia.url;
+        iframe.title = tipo === "video" ? "Vídeo" : "Podcast";
+        iframe.loading = "lazy";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        area.appendChild(iframe);
+        return;
+    }
+
+    if (midia.tipo === "video") {
+        const video = document.createElement("video");
+        video.controls = true;
+        video.preload = "metadata";
+        video.playsInline = true;
+        video.src = midia.url;
+        area.appendChild(video);
+        return;
+    }
+
+    if (midia.tipo === "audio") {
+        const player = document.createElement("audio");
+        player.controls = true;
+        player.preload = "none";
+        player.src = midia.url;
+        area.appendChild(player);
+        return;
+    }
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "link-midia";
+    link.textContent = "Abrir mídia em nova página";
+    area.appendChild(link);
+}
+
+loginForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const botao = document.getElementById("botaoLogin");
+    botao.disabled = true;
+    mostrarMensagem(mensagemLogin, "Verificando acesso...", true);
+
+    try {
+        await requisicao(API + "login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                usuario: document.getElementById("adminUsuario").value.trim(),
+                senha: document.getElementById("adminSenha").value
+            })
+        });
+
+        administradorLogado = true;
+        loginPanel.classList.add("admin-hidden");
+        painel.classList.remove("admin-hidden");
+        document.getElementById("adminSenha").value = "";
+        mostrarMensagem(mensagemLogin, "", true);
+        await carregarPosts();
+        atualizarGerenciador();
+    } catch (e) {
+        mostrarMensagem(mensagemLogin, e.message);
+        document.getElementById("adminSenha").value = "";
+    } finally {
+        botao.disabled = false;
+    }
+});
+
+postForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!administradorLogado) {
+        mostrarMensagem(mensagemPost, "Faça login para publicar.");
+        return;
+    }
+
+    const botao = document.getElementById("botaoPublicar");
+    botao.disabled = true;
+
+    const dados = {
+        tipo: document.getElementById("tipoPost").value,
+        titulo: document.getElementById("tituloPost").value.trim(),
+        texto: document.getElementById("textoPost").value.trim(),
+        url_midia: document.getElementById("linkMedia").value.trim(),
+        url_imagem: document.getElementById("linkImagem").value.trim()
+    };
+
+    try {
+        if (!dados.titulo) throw new Error("Informe o título.");
+        if (dados.url_midia && !urlSegura(dados.url_midia)) throw new Error("Link de mídia inválido.");
+        if (dados.url_imagem && !urlSegura(dados.url_imagem)) throw new Error("Link de imagem inválido.");
+
+        if (indiceEdicao === null) {
+            await requisicao(API + "publicacoes", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(dados)
+            });
+            mostrarMensagem(mensagemPost, "Publicação salva no banco de dados!", true);
+        } else {
+            await requisicao(API + "publicacoes", {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ ...dados, id: indiceEdicao })
+            });
+            mostrarMensagem(mensagemPost, "Publicação atualizada!", true);
+        }
+
+        cancelarEdicao();
+        await carregarPosts();
+    } catch (e) {
+        mostrarMensagem(mensagemPost, e.message);
+    } finally {
+        botao.disabled = false;
+    }
+});
+
+function editarPost(id) {
+    if (!administradorLogado) return;
+
+    const post = posts.find(p => Number(p.id) === Number(id));
+    if (!post) return;
+
+    indiceEdicao = Number(post.id);
+    document.getElementById("tipoPost").value = post.tipo;
+    document.getElementById("tituloPost").value = post.titulo || "";
+    document.getElementById("textoPost").value = post.texto || "";
+    document.getElementById("linkMedia").value = post.url_midia || "";
+    document.getElementById("linkImagem").value = post.url_imagem || "";
+
+    document.getElementById("tituloFormulario").textContent = "✏️ Editar publicação";
+    document.getElementById("botaoPublicar").textContent = "💾 SALVAR ALTERAÇÕES";
+    document.getElementById("cancelarEdicao").classList.remove("admin-hidden");
+    postForm.scrollIntoView({ behavior: "smooth" });
+}
+
+function cancelarEdicao() {
+    indiceEdicao = null;
+    postForm.reset();
+    document.getElementById("tituloFormulario").textContent = "📝 Criar Nova Postagem";
+    document.getElementById("botaoPublicar").textContent = "✅ PUBLICAR";
+    document.getElementById("cancelarEdicao").classList.add("admin-hidden");
+}
+
+async function excluirPost(id) {
+    if (!administradorLogado) return;
+    if (!confirm("Tem certeza de que deseja excluir esta publicação?")) return;
+
+    try {
+        await requisicao(API + "publicacoes", {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: Number(id) })
+        });
+
+        if (indiceEdicao === Number(id)) cancelarEdicao();
+        mostrarMensagem(mensagemPost, "Publicação excluída.", true);
+        await carregarPosts();
+    } catch (e) {
+        mostrarMensagem(mensagemPost, e.message);
+    }
+}
+
+function atualizarGerenciador() {
+    gerenciar.replaceChildren();
+
+    if (!administradorLogado) return;
+
+    if (!posts.length) {
+        gerenciar.textContent = "Nenhuma publicação cadastrada.";
+        return;
+    }
+
+    posts.forEach(post => {
+        const item = document.createElement("div");
+        item.className = "admin-post";
+
+        const titulo = document.createElement("strong");
+        titulo.textContent = (nomes[post.tipo] || post.tipo) + ": " + post.titulo;
+
+        const texto = document.createElement("p");
+        texto.textContent = post.texto || "";
+
+        const editar = document.createElement("button");
+        editar.className = "btn btn-editar";
+        editar.textContent = "✏️ Editar";
+        editar.addEventListener("click", () => editarPost(post.id));
+
+        const excluir = document.createElement("button");
+        excluir.className = "btn btn-excluir";
+        excluir.textContent = "🗑️ Excluir";
+        excluir.addEventListener("click", () => excluirPost(post.id));
+
+        item.append(titulo, texto, editar, excluir);
+        gerenciar.appendChild(item);
+    });
+}
+
+async function sairAdmin() {
+    try {
+        await requisicao(API + "logout", { method: "POST" });
+    } catch (e) {
+        console.error("Erro ao encerrar sessão:", e);
+    }
+
+    administradorLogado = false;
+    painel.classList.add("admin-hidden");
+    loginPanel.classList.remove("admin-hidden");
+    document.getElementById("adminUsuario").value = "";
+    document.getElementById("adminSenha").value = "";
+    cancelarEdicao();
+    gerenciar.replaceChildren();
+    mostrarMensagem(mensagemLogin, "Sessão encerrada.", true);
+}
+
+document.getElementById("cancelarEdicao").addEventListener("click", cancelarEdicao);
+document.getElementById("botaoSair").addEventListener("click", sairAdmin);
+
+function toggleMenu() {
+    document.getElementById("mainNav").classList.toggle("active");
+}
+
+document.querySelectorAll("#mainNav a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("mainNav").classList.remove("active");
+    });
+});
+
+carregarPosts();
+</script>
+</body>
+</html>
