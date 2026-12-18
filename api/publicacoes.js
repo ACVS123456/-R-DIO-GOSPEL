@@ -115,6 +115,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ erro: "Método não permitido" });
 
   } catch (erro) {
+    console.error("ERRO NAS PUBLICAÇÕES:", erro);
     return res.status(500).json({ erro: "Erro ao acessar as publicações" });
   }
 }
